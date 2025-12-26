@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Advanced Real-Time Chat</title>
+		<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+		<meta http-equiv="Pragma" content="no-cache" />
+		<meta http-equiv="Expires" content="0" />
+		<script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+		<link
+			rel="stylesheet"
+			href="{{ url_for('static', filename='style.css') }}?v={{ range(1000, 9999) | random }}"
+		/>
+	</head>
+	<body>
+		<h2>RealTime Chat - <span id="username">{{ username }}</span></h2>
+		<div class="container">
+			<div class="sidebar">
+				<div class="room-list">
+					<h3>Text Channels</h3>
+					{% for room_id, room_name in rooms.items() %}
+					<div class="room-item" onclick="joinRoom('{{ room_id }}')">
+						{{ room_name }}
+					</div>
+					{% endfor %}
+				</div>
+				<div class="user-list">
+					<h3>Direct Messages</h3>
+					<div id="active-users"></div>
+				</div>
+			</div>
+			<div class="main-chat">
+				<div id="chat-header">general</div>
+				<div id="chat"></div>
+				<div class="input-area">
+					<input
+						id="message"
+						type="text"
+						placeholder="Type a message..."
+						onkeypress="handleKeyPress(event)"
+					/>
+					<button onclick="sendMessage()">Send</button>
+				</div>
+			</div>
+		</div>
+		<script src="{{ url_for('static', filename='chat.js') }}?v={{ range(1000, 9999) | random }}"></script>
+		<script>
+			// Debug check
+			console.log('JavaScript loaded successfully');
+			console.log('Socket.IO available:', typeof io !== 'undefined');
+		</script>
+	</body>
+</html>
